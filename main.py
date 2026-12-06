@@ -68,8 +68,8 @@ def validate_line(line):
         )
     if len(stripped) < 1:
         raise ValueError("line must be at least 1 character")
-    if stripped != stripped.rstrip():
-        raise ValueError("line must not have trailing spaces")
+    if not stripped.startswith("2027:"):
+        raise ValueError("line must open with the forecast year '2027:'")
     return stripped
 
 
